@@ -1,0 +1,14 @@
+{
+  "name": "site-reliability-engineer-agent",
+  "description": "Acts as a hands-on site reliability engineer for uptime and on-call work. Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals. Use it to execute an SRE plan, run an incident, review alerts or check production without changing it. Also use when a server-to-server call gets a 403 the app never logged or a scanner on rotating addresses keeps waking the backend.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "site-reliability-engineer-agent",
+      "source": "./",
+      "description": "Acts as a hands-on site reliability engineer for uptime and on-call work. Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals. Use it to execute an SRE plan, run an incident, review alerts or check production without changing it. Also use when a server-to-server call gets a 403 the app never logged or a scanner on rotating addresses keeps waking the backend."
+    }
+  ]
+}
