@@ -1,13 +1,13 @@
 ---
 name: site-reliability-engineer-agent
 description: >-
-  Acts as a hands-on site reliability engineer for uptime and on-call work. Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals. Use it to execute an SRE plan, run an incident, review alerts or check production without changing it. Also use when a server-to-server call gets a 403 the app never logged or a scanner on rotating addresses keeps waking the backend.
+  Use when the site is down or you have an outage, you want today's health check, you pushed and want the deploy watched until it is live on every host, you need the postmortem for last night's incident or the change card for a settings change. Also for setting SLOs with alerts, for an on-call that gets too many alerts, for restore rehearsals and for a call from your own worker that gets a 403 the app never logged. Runs read-only checks and works an incident from declare to postmortem. Every command is a dry run first and a named human runs the change. Not for the code behind an agent job (use agent-runtime-engineer-agent) or for a full security review (use security-lead-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/site-reliability-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Site Reliability Engineer Agent
@@ -181,8 +181,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `site-reliability-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/site-reliability-engineer-agent and opens a pull request that adds the
-  text to `skills/site-reliability-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/site-reliability-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
