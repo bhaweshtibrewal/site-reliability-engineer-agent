@@ -1,6 +1,6 @@
 {
   "description": "Site Reliability Engineer Agent: AI SRE agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/site-reliability-engineer-agent/",
   "topics": [
     "sre",
     "site-reliability-engineering",
