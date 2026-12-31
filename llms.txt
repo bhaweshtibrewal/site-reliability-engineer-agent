@@ -1,6 +1,6 @@
 # Site Reliability Engineer Agent
 
-> Site Reliability Engineer Agent: AI SRE agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs. Free under Apache-2.0.
+> Site Reliability Engineer Agent: AI SRE agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. When the site is down, find out which part broke and how to go back. Says in seconds which layer broke (domain, server, certificate, host, app or page) and what to do next. Reads only: you run every change. Free under Apache-2.0.
 
 Site Reliability Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/site-reliability-engineer-agent. Apache-2.0. See NOTICE.
