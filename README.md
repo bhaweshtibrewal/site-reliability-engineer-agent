@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Site Reliability Engineer Agent: Read-only health checks and deploy watches with evidence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Site Reliability Engineer Agent: When the site is down, find out which part broke and how to go back. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Site Reliability Engineer Agent: AI SRE agent
 
-<h3>When the site is down, see what changed and roll it back with a person's approval.</h3>
+<h3>When the site is down, find out which part broke and how to go back.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a booking outage traced to a config change, rolled back by a named human after the lead approved it." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: one command says that the app at Render broke and not the domain, then the last deploy is rolled back." width="100%"></picture></p>
 
 </div>
 
@@ -23,35 +23,35 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Roles named in the first minutes</h3>
+<h3>The way back at nine hosts</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Roles named in the first minutes: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The way back at nine hosts: quoted from the worked example" width="470">
 
-The incident is declared with a severity and a lead, a person for customer notes and a scribe.
+For each host you get the steps, what a rollback leaves behind and what the next deploy does.
+
+<br clear="all">
+
+<h3>It says when not to roll back</h3>
+
+<img align="right" src="assets/row-2.svg" alt="It says when not to roll back: quoted from the worked example" width="470">
+
+Old code can break more than it repairs, so the exceptions come before the button.
 
 <br clear="all">
 
 <h3>Customer notes drafted, never sent</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Customer notes drafted, never sent: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Customer notes drafted, never sent: quoted from the worked example" width="470">
 
-You get the three updates written in plain words, and your support team sends them.
+You get the line to your customers in plain words, and you send it yourself.
 
 <br clear="all">
 
 <h3>Your own worker blocked at the edge</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Your own worker blocked at the edge: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Your own worker blocked at the edge: quoted from the worked example" width="470">
 
 It explains why a call from your server gets a 403 while your logs show nothing.
-
-<br clear="all">
-
-<h3>The error budget in plain numbers</h3>
-
-<img align="right" src="assets/row-4.svg" alt="The error budget in plain numbers: quoted from the worked example" width="470">
-
-After an incident you see how much of the month's allowance it used.
 
 <br clear="all">
 
