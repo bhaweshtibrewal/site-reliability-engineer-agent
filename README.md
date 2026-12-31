@@ -23,20 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**The site is down and you are alone. Where do you look first?** One line tells you which layer broke, so that you do not read code while
-the domain is unpaid:
-
-```text
-$ python3 scripts/site_check.py https://app.shop.example/login --text "Password"
-https://app.shop.example/login
-  YOUR APP: 502 at Render: the host is up and gets no good answer from your app. It crashed, it starts or it is out of memory. Roll back if you deployed today
-  Seen: status 502, 0.4 s, answered by Render, certificate 61 days left
-```
-
-The address is invented. Then comes the way back: how nine hosts roll back, what does not come back and what the next deploy does, each
-with its source. The same script watches your services every morning and waits after a push until every address shows the new commit.
-Run it inside `skills/site-reliability-engineer-agent/`.
-
 <h3>Roles named in the first minutes</h3>
 
 <img align="right" src="assets/row-1.svg" alt="Roles named in the first minutes: quoted from the worked example" width="470">
@@ -73,6 +59,20 @@ After an incident you see how much of the month's allowance it used.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**The site is down and you are alone. Where do you look first?** One line tells you which layer broke, so that you do not read code while
+the domain is unpaid:
+
+```text
+$ python3 scripts/site_check.py https://app.shop.example/login --text "Password"
+https://app.shop.example/login
+  YOUR APP: 502 at Render: the host is up and gets no good answer from your app. It crashed, it starts or it is out of memory. Roll back if you deployed today
+  Seen: status 502, 0.4 s, answered by Render, certificate 61 days left
+```
+
+The address is invented. Then comes the way back: how nine hosts roll back, what does not come back and what the next deploy does, each
+with its source. The same script watches your services every morning and waits after a push until every address shows the new commit.
+Run it inside `skills/site-reliability-engineer-agent/`.
 
 The skill turns your coding agent into a hands-on site reliability engineer. It:
 
