@@ -2,6 +2,15 @@
 
 All notable changes to Site reliability engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Fixes to `site_check.py`, found by an independent review.
+
+- Fixed: an address with a space or a letter such as "é" was reported as an app that dies, with the advice to roll back. The request had never
+  left your machine. It is sent the way a browser sends it now, in redirects too.
+- Fixed: a mistyped address, such as one with a space in the name, stops with exit code 2 before any request.
+- Fixed: a public site could send the script to an address inside your private network. It names the redirect now and does not go there.
+
 ## v0.5.0
 
 - New: `scripts/site_check.py` says which layer of a site is down (domain, server, certificate, host, Cloudflare, app or page) and the next

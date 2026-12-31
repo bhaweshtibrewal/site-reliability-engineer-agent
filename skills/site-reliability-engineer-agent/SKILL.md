@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/site-reliability-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Site Reliability Engineer Agent
@@ -122,7 +122,7 @@ paths or secrets.
 ## References
 
 - `scripts/site_check.py`: which layer broke, one line per service, waiting for a commit. It sends plain GET requests to the addresses
-  you give it. It does not see other countries, signed-in pages, payments or pages that a browser builds with scripts.
+  you give it. A redirect from a public site into a private network is named and not followed. It does not see other countries, signed-in pages, payments or pages that a browser builds with scripts.
 - `references/roll-back.md`: nine hosts, how to go back and what does not go back, each with its source.
 - `references/incident-response.md`: alone or with others, the customer lines and the review.
 - `references/edge-traps.md`: calls that are blocked before your code runs and scanners on rotating addresses.

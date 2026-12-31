@@ -8,7 +8,7 @@
                                                                       wait until every address shows the commit
 
 It sends plain GET requests to the addresses you give and follows redirects. --domain-date also asks the public register
-rdap.org for the domain. No login, no cookies, nothing is changed. A part behind "?" in an address is not printed.
+rdap.org for the domain. A redirect from a public site into a private network is named and not followed. No login, no cookies, nothing is changed. A part behind "?" in an address is not printed.
 What it does not see: other countries, what a signed-in person sees, payments, jobs in the background and pages that a browser
 builds with scripts (give --text a word from the HTML itself). "Fine from here" is one view from one place.
 Exit codes: 0 every address is fine, 1 at least one is not, 2 nothing was checked.
@@ -18,6 +18,7 @@ import argparse
 import csv
 import http.client
 import io
+import ipaddress
 import json
 import pathlib
 import re
@@ -46,6 +47,7 @@ VERCEL = {"DEPLOYMENT_DISABLED": "Vercel switched the deployment off. Look at yo
           "FUNCTION_INVOCATION_FAILED": "a function of your app crashed. Read its log. The last deploy or a missing variable is the first suspect",
           "FUNCTION_INVOCATION_TIMEOUT": "a function of your app ran out of time. Is the database or an outside service slow?"}
 WARN_DAYS, SLOW = 14, 5.0      # rules of thumb of the maker
+SAFE = "/?%:@!$&'()*+,;=~[]|"     # signs that stay as they are in an address. Spaces, letters such as é and the rest are sent as %C3%A9
 
 
 class Stop(Exception):
@@ -60,9 +62,13 @@ def shown(url):
 def clean(url):
     url = url.strip()
     url = url if "://" in url else "https://" + url
-    u = urllib.parse.urlsplit(url)
-    if u.scheme not in ("http", "https") or not u.hostname:
-        raise Stop("%s is not a web address" % url)
+    try:
+        u = urllib.parse.urlsplit(url)
+        (u.hostname or "").encode("idna"), u.port
+    except ValueError:
+        raise Stop("%r is not a web address" % url)
+    if re.search(r"[\s\x00-\x1f\x7f]", u.netloc) or u.scheme not in ("http", "https") or not u.hostname:
+        raise Stop("%r is not a web address" % url)
     if u.username or u.password:
         raise Stop("take the user name and the password out of the address")
     return url
@@ -72,14 +78,34 @@ def context():
     return ssl.create_default_context()
 
 
+def private(found):
+    return any(not ipaddress.ip_address(i[4][0].split("%")[0]).is_global for i in found)
+
+
+def connect(found, timeout):
+    """To one of the addresses that were looked at, in their order."""
+    for n, i in enumerate(found, 1):
+        try:
+            return socket.create_connection(i[4][:2], timeout=timeout)
+        except OSError:
+            if n == len(found):
+                raise
+
+
 def one(url, timeout, facts):
     """One request, layer by layer. Fills facts and returns the address of a redirect or None."""
     u = urllib.parse.urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        facts["refused"] = "it leads to %s, which is not a web page" % ascii(url[:200])
+        return None
     port = u.port or (443 if u.scheme == "https" else 80)
     facts.update(host=u.hostname, layer="name")
-    socket.getaddrinfo(u.hostname, port, type=socket.SOCK_STREAM)
+    found = socket.getaddrinfo(u.hostname, port, type=socket.SOCK_STREAM)
+    if not facts.setdefault("inside", private(found)) and private(found):      # the first address is the one the user typed
+        facts["refused"] = "it leads to %s in a private network. This script does not go there. Did you want that? If not, look who can write redirects" % ascii(shown(url)[:200])
+        return None
     facts["layer"] = "line"
-    sock = socket.create_connection((u.hostname, port), timeout=timeout)
+    sock = connect(found, timeout)
     try:
         if u.scheme == "https":
             facts["layer"] = "certificate"
@@ -88,12 +114,12 @@ def one(url, timeout, facts):
         facts["layer"] = "answer"
         conn = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
         conn.sock = sock
-        conn.request("GET", (u.path or "/") + ("?" + u.query if u.query else ""),
+        conn.request("GET", urllib.parse.quote((u.path or "/") + ("?" + u.query if u.query else ""), safe=SAFE),
                      headers={"User-Agent": "site-check/1.0", "Accept": "text/html,*/*", "Accept-Encoding": "identity", "Connection": "close"})
         r = conn.getresponse()
         facts.update(status=r.status, headers={k.lower(): v for k, v in r.getheaders()})
         facts["body"] = r.read(2_000_000).decode("utf-8", errors="replace")
-        to = r.getheader("Location")
+        to = urllib.parse.quote((r.getheader("Location") or "").strip().encode("latin-1", "replace"), safe=SAFE + "#")
         return urllib.parse.urljoin(url, to) if r.status in (301, 302, 303, 307, 308) and to else None
     finally:
         sock.close()
@@ -138,6 +164,8 @@ def online():
 def judge(f, text=None):
     """(fine?, where, what it means and the next step)"""
     e, layer = f.get("error"), f["layer"]
+    if f.get("refused"):
+        return False, "THE REDIRECTS", f["refused"]
     if layer == "name" and not online():
         return False, "YOUR OWN CONNECTION", "this machine finds no name at all. Nothing is known about the site. Get online and run it again"
     if layer == "name":
