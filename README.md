@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/site-reliability-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/site-reliability-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,20 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Site Reliability Engineer Agent** is a free, open-source AI agent skill. It runs read-only health checks and deploy watches, marks red items with evidence and drafts change cards and runbook banners. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**The site is down and you are alone. Where do you look first?** One line tells you which layer broke, so that you do not read code while
+the domain is unpaid:
+
+```text
+$ python3 scripts/site_check.py https://app.shop.example/login --text "Password"
+https://app.shop.example/login
+  YOUR APP: 502 at Render: the host is up and gets no good answer from your app. It crashed, it starts or it is out of memory. Roll back if you deployed today
+  Seen: status 502, 0.4 s, answered by Render, certificate 61 days left
+```
+
+The address is invented. Then comes the way back: how nine hosts roll back, what does not come back and what the next deploy does, each
+with its source. The same script watches your services every morning and waits after a push until every address shows the new commit.
+Run it inside `skills/site-reliability-engineer-agent/`.
 
 <h3>Roles named in the first minutes</h3>
 
@@ -62,12 +76,13 @@ After an incident you see how much of the month's allowance it used.
 
 The skill turns your coding agent into a hands-on site reliability engineer. It:
 
-1. Runs a fixed read-only daily health check and writes one dated health line.
-2. Watches each deploy after a push until every host shows the new commit.
+1. Names the layer that broke: domain, server, certificate, host, Cloudflare, your app or the page, with the next step.
+   Runs the same look on a list of services and writes one dated health line.
+2. Watches each deploy after a push until every address shows the new commit.
 3. Marks red items with the command and output that showed them.
 4. Drafts change cards with every command dry-run first, and keeps runbooks current with dated banners.
-5. Runs restore rehearsals and records the result.
-6. Works incidents and outages: severity, roles, the first 15 minutes, a timeline, customer note drafts and a blameless postmortem.
+5. Has the rollback of nine hosts with what stays behind, read on their own pages on 31 December 2026.
+6. Works incidents and outages alone or with a team: the first hour, a timeline, customer note drafts and a short postmortem.
 7. Sets two or three SLOs with an error budget, alerts on burn rate and reviews alerts monthly.
 8. Adds capacity lines to the weekly check: database size, connection peaks and queue depth.
 9. Finds edge traps: server-to-server calls blocked before your code runs, runtime differences in fetch options and
@@ -108,28 +123,25 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/site-reliability-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your deploy config and health routes, then asks who gets alerts and how long a deploy should settle. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+`.crew/site-reliability-engineer-agent.md` if they exist and asks at most 3 short questions with
+defaults, never during an outage. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/site-reliability-engineer-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/site-reliability-engineer-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library). It sends plain GET requests to the addresses you give it. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Run only read-only commands unless the plan names a step a human approved.
-- Write output so it holds nothing secret: no keys, tokens, webhook URLs, server addresses or key fingerprints.
-- Mark red with evidence and hand it up. Never fix production on your own.
-- Check every command in a draft in its dry or read-only form first.
-- Call a release live only when every host shows the new commit.
-- Headless browsers only, on a fresh throwaway profile.
-- Never invent facts, numbers or quotes.
+- You run what reads. Rollback, restart, settings and DNS are run by the founder. Give one command at a time, with what they will see.
+- "Fixed" is said only after the check above is green again and somebody has signed in.
+- "Live" is said only when every address shows the new commit. A green build is not live.
+- Never invent facts, numbers or quotes. A cause you did not see is called a guess.
 
 </details>
 
@@ -145,7 +157,7 @@ The skill loads when a request looks like one of these:
 - "Are the background jobs and schedules healthy?"
 - "Draft the change card for this settings change."
 - "The runbook is out of date. Update it."
-- "Run the restore rehearsal."
+- "How do I go back to yesterday's version on Render?"
 
 ## Example prompts
 
@@ -279,6 +291,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/site-reliability-engineer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/site-reliability-engineer-agent/references/playbooks, templates and checklists
+skills/site-reliability-engineer-agent/scripts/   site_check.py and a sample list of services
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -297,6 +311,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # a small server on your own machine, no outside request
 pip install skills-ref && agentskills validate skills/site-reliability-engineer-agent   # the skills-ref package installs agentskills
 ```
 

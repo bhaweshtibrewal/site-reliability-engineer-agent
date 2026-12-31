@@ -2,6 +2,17 @@
 
 All notable changes to Site reliability engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/site_check.py` says which layer of a site is down (domain, server, certificate, host, Cloudflare, app or page) and the next
+  step. It also checks a list of services and waits until every address shows a commit. Tests included. CI runs them.
+- New: `references/roll-back.md` has the rollback of nine hosts, what does not come back and what the next deploy does. Read on
+  31 December 2026.
+- Changed: a founder who is alone at night is the default. Severity, roles and the long review moved below that in
+  `references/incident-response.md`.
+- `references/deploy-watch.md` names the variable that holds the commit on five hosts.
+- `SKILL.md` is shorter. During an outage it asks for the address and nothing else.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
