@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Site Reliability Engineer Agent"
-abstract: "Site Reliability Engineer Agent: AI SRE agent. It runs read-only health checks and deploy watches, marks red items with evidence and drafts change cards and runbook banners. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+abstract: "Site Reliability Engineer Agent: AI SRE agent. It runs read-only health checks and deploy watches, marks red items with evidence and drafts change cards and runbook banners. Works in any AI assistant or agent that loads Agent Skills or reads AGENTS.md. Free and open source under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
 repository-code: "https://github.com/bhaweshtibrewal/site-reliability-engineer-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.2"
-date-released: 2027-01-01
+version: "0.5.3"
+date-released: 2027-01-02
 keywords:
   - "AI SRE agent"
   - "health checks"
@@ -18,12 +18,7 @@ keywords:
   - "runbooks"
   - "uptime checks"
   - "read-only production checks"
-  - "Claude Code skill for SRE"
+  - "AI agent skill for SRE"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"

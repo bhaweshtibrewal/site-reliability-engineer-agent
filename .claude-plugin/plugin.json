@@ -1,7 +1,7 @@
 {
   "name": "site-reliability-engineer-agent",
   "description": "Use when the site is down or you have an outage and you are alone with it, you want today's health check, you pushed and want the deploy watched until it is live on every host, you need the postmortem for last night's incident or the change card for a settings change. Also for rolling back on Vercel, Netlify, Cloudflare, Render, Railway, Fly.io or Heroku, for setting SLOs with alerts, for an on-call that gets too many alerts and for a call from your own worker that gets a 403 the app never logged. Says in seconds which layer broke (domain, server, certificate, host, app or page) and what to do next. Reads only: you run every change. Not for the code behind an agent job (use agent-runtime-engineer-agent) or for a full security review (use security-lead-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
